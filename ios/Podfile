@@ -1,0 +1,39 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+platform :ios, '11.0'
+
+target 'banq_app' do
+  config = use_native_modules!
+
+  use_react_native!(:path => config["reactNativePath"])
+
+#   pod 'RNFS', :path => '../node_modules/react-native-fs'
+
+  target 'banq_appTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  permissions_path = '../node_modules/react-native-permissions/ios'
+  pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
+  #pod 'Permission-Camera', :path => "#{permissions_path}/Camera.podspec"
+  
+  # Enables Flipper.
+  #
+  # Note that if you have use_frameworks! enabled, Flipper will not work and
+  # you should disable these next few lines.
+  # use_flipper!
+  # post_install do |installer|
+  #   flipper_post_install(installer)
+  # end
+end
+
+target 'banq_app-tvOS' do
+  # Pods for banq_app-tvOS
+
+  target 'banq_app-tvOSTests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+end
